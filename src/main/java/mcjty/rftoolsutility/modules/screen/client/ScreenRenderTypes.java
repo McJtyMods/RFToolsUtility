@@ -23,6 +23,10 @@ public final class ScreenRenderTypes {
     public static final RenderType FRAME = RenderType.create("rftoolsutility_screen_frame",
             RenderSetup.builder(FRAME_PIPELINE).useLightmap().createRenderSetup());
 
+    // Keep the screen's fill order when batching quads with different centers.
+    static final RenderType FILL = RenderType.create("rftoolsutility_screen_fill",
+            RenderSetup.builder(RenderPipelines.DEBUG_QUADS).createRenderSetup());
+
     private ScreenRenderTypes() {
     }
 
