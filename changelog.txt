@@ -1,3 +1,6 @@
+26.2-9.0.3-fabric:
+- Fixed overlapping screen graphics being drawn out of order when viewed from an angle.
+
 26.2-9.0.2-fabric:
 - Fixed item icons changing brightness on screens set to Bright
 
