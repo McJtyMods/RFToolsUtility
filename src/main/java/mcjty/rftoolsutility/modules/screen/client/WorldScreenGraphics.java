@@ -2,7 +2,6 @@ package mcjty.rftoolsutility.modules.screen.client;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.PoseStack;
-import mcjty.lib.client.CustomRenderTypes;
 import mcjty.lib.client.RenderHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -47,7 +46,7 @@ public class WorldScreenGraphics extends GuiGraphicsExtractor {
     @Override
     public void fill(int x0, int y0, int x1, int y1, int color) {
         PoseStack pose = capturePose();
-        collector.submitCustomGeometry(pose, CustomRenderTypes.QUADS_NOTEXTURE, (captured, vertices) -> {
+        collector.submitCustomGeometry(pose, ScreenRenderTypes.FILL, (captured, vertices) -> {
             var matrix = captured.pose();
             vertices.addVertex(matrix, x0, y0, 0).setColor(color).setLight(light);
             vertices.addVertex(matrix, x0, y1, 0).setColor(color).setLight(light);
