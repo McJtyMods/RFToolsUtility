@@ -29,8 +29,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.Connection;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.MenuProvider;
@@ -101,7 +99,7 @@ public class MatterBeamerTileEntity extends TickingTileEntity {
     @Override
     protected void tickServer() {
         if (powerLevel == 0) {
-            disableBlockGlow();
+            setGlowing(false);
             return;
         }
 
@@ -124,7 +122,7 @@ public class MatterBeamerTileEntity extends TickingTileEntity {
 
         ItemStack itemStack = items.getStackInSlot(SLOT_MATERIAL);
         if (itemStack.isEmpty()) {
-            disableBlockGlow();
+            setGlowing(false);
             return;
         }
 
@@ -141,37 +139,25 @@ public class MatterBeamerTileEntity extends TickingTileEntity {
 
         if (spawnerTileEntity.addMatter(itemStack, numblocks, infusable.getInfusedFactor())) {
             items.decrStackSize(0, numblocks);
-            enableBlockGlow();
+            setGlowing(true);
         }
     }
 
-    private void disableBlockGlow() {
-        if (glowing) {
-            glowing = false;
-            level.setBlock(worldPosition, getBlockState().setValue(BlockStateProperties.LIT, glowing), Block.UPDATE_ALL_IMMEDIATE);
+    private void setGlowing(boolean glowing) {
+        if (this.glowing != glowing) {
+            this.glowing = glowing;
+            syncBeam();
+        }
+    }
+
+    private void syncBeam() {
+        BlockState state = getBlockState();
+        if (state.getValue(BlockStateProperties.LIT) != glowing) {
+            level.setBlock(worldPosition, state.setValue(BlockStateProperties.LIT, glowing), Block.UPDATE_ALL_IMMEDIATE);
             markDirtyQuick();
-        }
-    }
-
-    private void enableBlockGlow() {
-        if (!glowing) {
-            glowing = true;
-            level.setBlock(worldPosition, getBlockState().setValue(BlockStateProperties.LIT, glowing), Block.UPDATE_ALL_IMMEDIATE);
-            markDirtyQuick();
-        }
-    }
-
-    @Override
-    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider provider) {
-        boolean oldglowing = glowing;
-
-        super.onDataPacket(net, packet, provider);
-
-        if (level.isClientSide) {
-            // If needed send a render update.
-            if (oldglowing != glowing) {
-                level.setBlock(worldPosition, getBlockState().setValue(BlockStateProperties.LIT, glowing), Block.UPDATE_ALL_IMMEDIATE);
-            }
+        } else {
+            // The destination or glow may change without a block state change.
+            markDirtyClient();
         }
     }
 
@@ -213,8 +199,7 @@ public class MatterBeamerTileEntity extends TickingTileEntity {
 
     public void setDestination(BlockPos destination) {
         this.destination = destination;
-        disableBlockGlow();
-        setChanged();
+        glowing = false;
 
         if (level.isClientSide) {
             // We're on the client. Send change to server.
@@ -223,7 +208,7 @@ public class MatterBeamerTileEntity extends TickingTileEntity {
                     .build());
             Networking.sendToServer(packet);
         } else {
-            setChanged();
+            syncBeam();
         }
     }
 
@@ -231,23 +216,11 @@ public class MatterBeamerTileEntity extends TickingTileEntity {
         return destination;
     }
 
-    /**
-     * Get the current destination. This function checks first if that destination is
-     * still valid and if not it is reset to null (i.e. the destination was removed).
-     * @return the destination TE or null if there is no valid one
-     */
     private SpawnerTileEntity getDestinationTE() {
         if (destination == null) {
             return null;
         }
-        BlockEntity te = level.getBlockEntity(destination);
-        if (te instanceof SpawnerTileEntity) {
-            return (SpawnerTileEntity) te;
-        } else {
-            destination = null;
-            setChanged();
-            return null;
-        }
+        return level.getBlockEntity(destination) instanceof SpawnerTileEntity spawner ? spawner : null;
     }
 
     public static final Key<BlockPos> PARAM_DESTINATION = new Key<>("dest", Type.BLOCKPOS);

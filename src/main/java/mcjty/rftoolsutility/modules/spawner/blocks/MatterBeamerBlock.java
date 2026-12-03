@@ -24,6 +24,7 @@ public class MatterBeamerBlock extends BaseBlock {
                 .manualEntry(ManualHelper.create("rftoolsutility:machines/matter_beamer"))
                 .info(key("message.rftoolsutility.shiftmessage"))
                 .infoShift(header(), gold()));
+        registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, false));
     }
 
     @Override

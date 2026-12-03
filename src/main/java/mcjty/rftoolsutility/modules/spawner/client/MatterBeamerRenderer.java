@@ -50,7 +50,7 @@ public class MatterBeamerRenderer implements BlockEntityRenderer<MatterBeamerTil
                 Vec3 player = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().add(-tex, -tey, -tez);
                 Vec3 end = new Vec3(destination.getX() - tex + .5f, destination.getY() - tey + .5f, destination.getZ() - tez + .5f);
 
-                RenderHelper.drawBeam(matrixStack, builder, sprite, START, end, player, tileEntity.isGlowing() ? .1f : .05f);
+                RenderHelper.drawBeam(matrixStack, builder, sprite, START, end, player, .1f);
             }
         }
 
@@ -73,11 +73,18 @@ public class MatterBeamerRenderer implements BlockEntityRenderer<MatterBeamerTil
     }
 
     @Override
-    public AABB getRenderBoundingBox(MatterBeamerTileEntity be) {
-        int xCoord = be.getBlockPos().getX();
-        int yCoord = be.getBlockPos().getY();
-        int zCoord = be.getBlockPos().getZ();
-        return new AABB(xCoord - 4, yCoord - 4, zCoord - 4, xCoord + 5, yCoord + 5, zCoord + 5);
+    public AABB getRenderBoundingBox(MatterBeamerTileEntity beamer) {
+        AABB bounds = new AABB(beamer.getBlockPos());
+        BlockPos destination = beamer.getDestination();
+        if (beamer.isGlowing() && destination != null) {
+            bounds = bounds.minmax(new AABB(destination));
+        }
+        return bounds.inflate(.1);
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen(MatterBeamerTileEntity beamer) {
+        return true;
     }
 }
 
