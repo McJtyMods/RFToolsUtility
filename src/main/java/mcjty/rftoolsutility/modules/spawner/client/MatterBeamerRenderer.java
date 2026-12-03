@@ -75,7 +75,17 @@ public class MatterBeamerRenderer implements BlockEntityRenderer<MatterBeamerTil
     }
 
     @Override
-    public AABB getRenderBoundingBox(MatterBeamerTileEntity entity) {
-        return new AABB(entity.getBlockPos()).inflate(4);
+    public AABB getRenderBoundingBox(MatterBeamerTileEntity beamer) {
+        AABB bounds = new AABB(beamer.getBlockPos());
+        BlockPos destination = beamer.getDestination();
+        if (beamer.isGlowing() && destination != null) {
+            bounds = bounds.minmax(new AABB(destination));
+        }
+        return bounds.inflate(.1);
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen() {
+        return true;
     }
 }
