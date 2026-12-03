@@ -49,7 +49,7 @@ public class MatterBeamerRenderer implements BlockEntityRenderer<MatterBeamerTil
                 Vec3 player = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().add(-tex, -tey, -tez);
                 Vec3 end = new Vec3(destination.getX() - tex + .5f, destination.getY() - tey + .5f, destination.getZ() - tez + .5f);
 
-                RenderHelper.drawBeam(matrixStack, builder, sprite, START, end, player, tileEntity.isGlowing() ? .1f : .05f);
+                RenderHelper.drawBeam(matrixStack, builder, sprite, START, end, player, .1f);
             }
         }
 
@@ -69,6 +69,11 @@ public class MatterBeamerRenderer implements BlockEntityRenderer<MatterBeamerTil
 
     public static void register() {
         BlockEntityRenderers.register(SpawnerModule.TYPE_MATTER_BEAMER.get(), MatterBeamerRenderer::new);
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen(MatterBeamerTileEntity beamer) {
+        return true;
     }
 }
 

@@ -1,3 +1,6 @@
+1.20-6.0.11:
+- Fixed missing Matter Beamer beams during transfers to Spawners
+
 1.20-6.0.10:
 - Fixed item icons changing brightness on screens set to Bright
 
