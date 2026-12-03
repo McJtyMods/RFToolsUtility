@@ -1,4 +1,5 @@
 26.2-9.0.3:
+- Fixed missing Matter Beamer beams during transfers to Spawners
 - Fixed overlapping screen graphics being drawn out of order when viewed from an angle.
 
 26.2-9.0.2:
