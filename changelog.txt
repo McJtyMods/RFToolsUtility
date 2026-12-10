@@ -1,3 +1,6 @@
+26.1.2-8.0.4-fabric:
+- Show Environmental Controller module recipes in the Technology Guide with Patchouli installed.
+
 26.1.2-8.0.3-fabric:
 - Fixed missing Matter Beamer beams during transfers to Spawners
 - Fixed overlapping screen graphics being drawn out of order when viewed from an angle.

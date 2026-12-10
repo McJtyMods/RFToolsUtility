@@ -26,7 +26,9 @@ import mcjty.rftoolsutility.modules.spawner.SpawnerModule;
 import mcjty.rftoolsutility.setup.Config;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.resources.Identifier;
@@ -271,7 +273,9 @@ public class EnvironmentalModule implements IModule {
 
     @Override
     public void init() {
-
+        if (FabricLoader.getInstance().isModLoaded("patchouli")) {
+            RecipeSynchronization.synchronizeRecipeSerializer(SYRINGE_SERIALIZER.get());
+        }
     }
 
     public void registerMenuScreens() {
