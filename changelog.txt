@@ -1,4 +1,5 @@
 26.1.2-8.0.4-fabric:
+- Added Reliable Recipe Viewer recipe copying to the Crafter
 - Show Environmental Controller module recipes in the Technology Guide with Patchouli installed.
 
 26.1.2-8.0.3-fabric:
