@@ -137,6 +137,7 @@
   ],
   "textures": {
     "bottom": "rftoolsbase:block/base/machinebottom",
+    "particle": "#side",
     "side": "rftoolsutility:block/machineenvironmentalcontroller",
     "top": "rftoolsbase:block/base/machinetop"
   }

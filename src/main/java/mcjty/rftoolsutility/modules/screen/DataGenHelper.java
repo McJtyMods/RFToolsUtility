@@ -21,7 +21,8 @@ public class DataGenHelper {
                 .face(Direction.SOUTH).cullface(Direction.SOUTH).texture("#side").end()
                 .end()
                 .texture("side", Identifier.fromNamespaceAndPath("rftoolsbase", "block/base/machineside"))
-                .texture("front", texture);
+                .texture("front", texture)
+                .texture("particle", "#front");
         return model;
     }
 

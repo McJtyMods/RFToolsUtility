@@ -31,7 +31,8 @@ public class DataGenHelper {
         model
                 .texture("top", Identifier.fromNamespaceAndPath(RFToolsBase.MODID, "block/base/machinetop"))
                 .texture("side", provider.modLoc("block/machineenvironmentalcontroller"))
-                .texture("bottom", Identifier.fromNamespaceAndPath(RFToolsBase.MODID, "block/base/machinebottom"));
+                .texture("bottom", Identifier.fromNamespaceAndPath(RFToolsBase.MODID, "block/base/machinebottom"))
+                .texture("particle", "#side");
 
         provider.simpleBlock(EnvironmentalModule.ENVIRONENTAL_CONTROLLER.block().get(), model);
     }

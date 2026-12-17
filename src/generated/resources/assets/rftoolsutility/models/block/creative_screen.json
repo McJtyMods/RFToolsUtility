@@ -41,6 +41,7 @@
   ],
   "textures": {
     "front": "rftoolsutility:block/creative_screenframe_icon",
+    "particle": "#front",
     "side": "rftoolsbase:block/base/machineside"
   }
 }
