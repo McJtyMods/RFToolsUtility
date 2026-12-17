@@ -1,3 +1,6 @@
+26.2-9.0.5-fabric:
+- Fixed a missing particle texture warning when loading the tank model.
+
 26.2-9.0.4-fabric:
 - Added Reliable Recipe Viewer recipe copying to the Crafter
 
