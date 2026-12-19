@@ -2,10 +2,10 @@
 
 General RFTools utilities for Minecraft 26.1.2 on NeoForge. Requires Java 25, McJtyLib, and RFToolsBase.
 
-Place this checkout at `RFToolsUtility_neo/` beside `Multi_neo/`, `McJtyLib_neo/`, and `RFToolsBase_neo/`.
+Place `RFToolsUtility/` inside the workspace alongside `McJtyLib/` and `RFToolsBase/`.
 The multiworkspace discovers it as `:RFToolsUtility`; dependency helpers and development runs use included local sources.
 
-From `Multi_neo/`:
+From the workspace root:
 
 ```sh
 ./gradlew :RFToolsUtility:build
@@ -16,7 +16,7 @@ From `Multi_neo/`:
 From this checkout, build standalone with an isolated Gradle user home for this Minecraft version and loader:
 
 ```sh
-./gradlew --gradle-user-home ../Multi_neo/.gradle-user-home build
+./gradlew --gradle-user-home ../.gradle-user-home build
 ```
 
 Standalone builds resolve published McJtyLib and RFToolsBase artifacts from McJty's Maven/Jenkins repository.
