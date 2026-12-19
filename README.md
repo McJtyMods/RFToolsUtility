@@ -4,12 +4,11 @@ General RFTools utilities for Minecraft 26.1.2 on Fabric. Requires Java 25,
 Fabric API, Forge Config API Port, McJtyLib, and RFToolsBase. Team Reborn Energy
 is included in the release jar for native energy transfers.
 
-Place this checkout at `RFToolsUtility_fabric/` beside `Multi_fabric/`,
-`McJtyLib_fabric/`, and `RFToolsBase_fabric/`. The workspace discovers it as
+Place `RFToolsUtility/` inside the workspace alongside `McJtyLib/` and `RFToolsBase/`. The workspace discovers it as
 `:RFToolsUtility`; dependency helpers and Client/Server development runs use
 included local source projects.
 
-From `Multi_fabric/`:
+From the workspace root:
 
 ```sh
 ./gradlew :RFToolsUtility:build :workspace:classes
@@ -21,14 +20,14 @@ From `Multi_fabric/`:
 Build standalone with a Gradle user home isolated to this Minecraft version:
 
 ```sh
-./gradlew --gradle-user-home ../Multi_fabric/.gradle-user-home build
+./gradlew --gradle-user-home ../.gradle-user-home build
 ```
 
 Standalone settings also prefer sibling McJtyLib, The One Probe, and RFToolsBase
 checkouts. Override their locations with `-Pmod.<Name>=<path>`. Without local
 sources, dependency helpers resolve Fabric artifacts from Maven/Jenkins.
 The shared Gradle script is loaded from `-Pgradletools_path`, the workspace root,
-a sibling `Multi_fabric`, a local script, or the matching remote Fabric branch.
+a parent script, a sibling `Multi_fabric`, a local script, or the matching remote Fabric branch.
 Generated resources belong in `src/generated/resources/`.
 
 The opt-in client test checks loader initialization, native tank and porter
