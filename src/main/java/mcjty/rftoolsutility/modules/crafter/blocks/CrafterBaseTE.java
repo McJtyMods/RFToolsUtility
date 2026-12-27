@@ -251,9 +251,12 @@ public class CrafterBaseTE extends TickingTileEntity implements JEIRecipeAccepto
 
     @Override
     public void setGridContents(List<ItemStack> stacks) {
-        items.setStackInSlot(CrafterContainer.SLOT_CRAFTOUTPUT, stacks.get(0));
-        for (int i = 1; i < stacks.size(); i++) {
-            items.setStackInSlot(CrafterContainer.SLOT_CRAFTINPUT + i - 1, stacks.get(i));
+        if (!RecipeDataLimits.accepts(level, stacks)) {
+            return;
+        }
+        // Only write ghost inputs. The inventory update callback computes the result.
+        for (int slot = SLOT_CRAFTINPUT; slot < SLOT_CRAFTOUTPUT; slot++) {
+            items.setStackInSlot(slot, stacks.get(1 + slot - SLOT_CRAFTINPUT));
         }
         setChanged();
     }
