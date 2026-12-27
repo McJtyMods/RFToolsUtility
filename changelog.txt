@@ -1,3 +1,7 @@
+1.21-7.0.17:
+- Fixed a multiplayer security issue when copying recipes to the Crafter.
+- Kept screen interactions and Matter Beamer linking working with the new McJtyLib access checks.
+
 1.21-7.0.16:
 - Fixed missing Matter Beamer beams during transfers to Spawners
 

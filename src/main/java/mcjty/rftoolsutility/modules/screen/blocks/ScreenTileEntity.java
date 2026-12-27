@@ -737,6 +737,11 @@ public class ScreenTileEntity extends TickingTileEntity {
     public static final Key<Integer> PARAM_MODULE = new Key<>("module", Type.INTEGER);
     public static final Key<Integer> PARAM_TRUETYPE = new Key<>("truetype", Type.INTEGER);
 
+    // Also compiled against older McJtyLib releases that lack this hook.
+    public boolean canExecuteWithoutMenu(String command, Player player, TypedMap params) {
+        return (CMD_CLICK.name().equals(command) || CMD_HOVER.name().equals(command)) && canPlayerAccess(player);
+    }
+
     @ServerCommand
     public static final Command<?> CMD_CLICK = Command.<ScreenTileEntity>create("screen.click",
             (te, player, params) -> te.hitScreenServer(player, params.get(PARAM_X), params.get(PARAM_Y), params.get(PARAM_MODULE)));
