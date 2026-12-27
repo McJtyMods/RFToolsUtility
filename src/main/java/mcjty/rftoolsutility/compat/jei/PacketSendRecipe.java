@@ -3,15 +3,16 @@ package mcjty.rftoolsutility.compat.jei;
 import mcjty.lib.network.CustomPacketPayload;
 import mcjty.lib.network.PlayPayloadContext;
 import mcjty.lib.varia.ItemStackList;
-import mcjty.rftoolsbase.api.compat.JEIRecipeAcceptor;
+import mcjty.lib.varia.LevelTools;
 import mcjty.rftoolsutility.RFToolsUtility;
+import mcjty.rftoolsutility.modules.crafter.blocks.CrafterBaseTE;
+import mcjty.rftoolsutility.modules.crafter.blocks.CrafterContainer;
+import mcjty.rftoolsutility.modules.crafter.blocks.RecipeDataLimits;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
-
 
 public record PacketSendRecipe(ItemStackList stacks, BlockPos pos) implements CustomPacketPayload {
 
@@ -41,31 +42,26 @@ public record PacketSendRecipe(ItemStackList stacks, BlockPos pos) implements Cu
     }
 
     public static PacketSendRecipe create(FriendlyByteBuf buf) {
-        int l = buf.readInt();
-        ItemStackList stacks = ItemStackList.create(l);
-        for (int i = 0 ; i < l ; i++) {
+        if (buf.readInt() != RecipeDataLimits.RECIPE_SLOTS) {
+            buf.skipBytes(buf.readableBytes());
+            return new PacketSendRecipe(ItemStackList.EMPTY, null);
+        }
+        ItemStackList stacks = ItemStackList.create(RecipeDataLimits.RECIPE_SLOTS);
+        for (int i = 0; i < RecipeDataLimits.RECIPE_SLOTS; i++) {
             stacks.set(i, buf.readItem());
         }
-        BlockPos pos;
-        if (buf.readBoolean()) {
-            pos = buf.readBlockPos();
-        } else {
-            pos = null;
-        }
-        return new PacketSendRecipe(stacks, pos);
+        return new PacketSendRecipe(stacks, buf.readBoolean() ? buf.readBlockPos() : null);
     }
 
     public void handle(PlayPayloadContext ctx) {
-        ctx.workHandler().submitAsync(() -> {
-            ctx.player().ifPresent(player -> {
-                Level world = player.getCommandSenderWorld();
-                if (pos != null) {
-                    BlockEntity te = world.getBlockEntity(pos);
-                    if (te instanceof JEIRecipeAcceptor acceptor) {
-                        acceptor.setGridContents(stacks);
-                    }
-                }
-            });
-        });
+        ctx.workHandler().submitAsync(() -> ctx.player().ifPresent(player -> {
+            if (player instanceof ServerPlayer && !player.isSpectator()
+                    && player.containerMenu instanceof CrafterContainer menu && menu.getPos().equals(pos)
+                    && menu.getTe() instanceof CrafterBaseTE crafter && menu.stillValid(player)
+                    && crafter.getLevel() == player.level() && crafter.getBlockPos().equals(pos)
+                    && LevelTools.isLoaded(player.level(), pos) && player.level().getBlockEntity(pos) == crafter) {
+                crafter.setGridContents(stacks);
+            }
+        }));
     }
 }
