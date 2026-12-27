@@ -231,6 +231,22 @@ public class MatterBeamerTileEntity extends TickingTileEntity {
     }
 
     public static final Key<BlockPos> PARAM_DESTINATION = new Key<>("dest", Type.BLOCKPOS);
+
+    // Also compiled against older McJtyLib releases that lack this hook.
+    public boolean canExecuteWithoutMenu(String command, Player player, TypedMap params) {
+        if (!CMD_SETDESTINATION.name().equals(command)) {
+            return false;
+        }
+        BlockPos dest = params.get(PARAM_DESTINATION);
+        if (dest == null) {
+            return canPlayerAccess(player);
+        }
+        // The player finishes the link by using a wrench on the spawner.
+        double range = SpawnerConfiguration.maxBeamDistance;
+        return getBlockPos().distSqr(dest) <= range * range && level.hasChunkAt(dest)
+                && level.getBlockEntity(dest) instanceof SpawnerTileEntity spawner && spawner.canPlayerAccess(player);
+    }
+
     @ServerCommand
     public static final Command<?> CMD_SETDESTINATION = Command.<MatterBeamerTileEntity>create("setDestination",
             (te, player, params) -> te.setDestination(params.get(PARAM_DESTINATION)));

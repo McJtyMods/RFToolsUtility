@@ -1,3 +1,7 @@
+26.1.2-8.0.5:
+- Fixed a multiplayer security issue when copying recipes to the Crafter.
+- Kept screen interactions and Matter Beamer linking working with the new McJtyLib access checks.
+
 26.1.2-8.0.4:
 - Fixed a tank model loading error on the client.
 
